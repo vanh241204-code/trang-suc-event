@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ra mắt bộ sưu tập trang sức mới</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      background: url('https://image.donghohaitrieu.com/wp-content/uploads/2025/01/trang-suc-bac.jpg') no-repeat center center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    header {
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    header p {
+      font-size: 1.3rem;
+      line-height: 1.5;
+    }
+
+    #countdown {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      background: rgba(0,0,0,0.6);
+      padding: 15px 40px;
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    form {
+      display: flex;
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    input[type="email"] {
+      flex-grow: 1;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 5px 0 0 5px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      background-color: #ffb400;
+      color: #111;
+      font-weight: 700;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-size: 1rem;
+    }
+    button:hover {
+      background-color: #ffaa00cc;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      #countdown {
+        font-size: 1.5rem;
+      }
+      form {
+        flex-direction: column;
+      }
+      input[type="email"], button {
+        border-radius: 5px;
+      }
+      input[type="email"] {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ra mắt Bộ Sưu Tập Trang Sức Mới</h1>
+    <p>Khám phá những thiết kế sang trọng và độc đáo nhất trong sự kiện ra mắt ngày 30/08/2025. Đăng ký ngay để nhận thông tin ưu đãi đặc biệt!</p>
+  </header>
+
+  <div id="countdown">Loading countdown...</div>
+
+  <form action="#">
+    <input type="email" placeholder="Nhập email của bạn" required />
+    <button type="submit">Đăng ký</button>
+  </form>
+
+  <script>
+    function countdown() {
+      const eventDate = new Date('2025-08-30T00:00:00').getTime();
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance < 0) {
+        document.getElementById('countdown').innerHTML = "Sự kiện đã diễn ra!";
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown').innerHTML = 
+        `${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây`;
+    }
+
+    countdown();
+    const timer = setInterval(countdown, 1000);
+  </script>
+
+</body>
+</html>
